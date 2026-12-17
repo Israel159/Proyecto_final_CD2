@@ -1,0 +1,10 @@
+{
+  "encoding": "cl100k_base",
+  "max_tokens_articulo": 450,
+  "tam_tokens": 500,
+  "overlap_tokens": 75,
+  "ocr_dpi": 300,
+  "incluir_resoluciones": true,
+  "pymupdf": "2.2",
+  "tesseract": "5.3.4"
+}
