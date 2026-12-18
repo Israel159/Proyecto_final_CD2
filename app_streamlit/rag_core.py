@@ -27,7 +27,9 @@ from sentence_transformers import SentenceTransformer
 RUTA_CHROMA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "chroma_db")
 COLECCION_POR_DEFECTO = "reglamentos_minilm"   # 384 dims, sin prefijo (ligera para la nube)
 MODELO_EMBEDDINGS = "sentence-transformers/all-MiniLM-L6-v2"
-MODELO_GEMINI = "gemini-2.5-flash"
+# gemini-2.5-flash fue retirado para usuarios nuevos; se usa gemini-3.5-flash-lite.
+# Se puede sobreescribir con la variable de entorno GEMINI_MODEL.
+MODELO_GEMINI = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
 # Umbral de distancia coseno (MiniLM): las consultas pertinentes quedan ~0.30-0.38
 # y las ajenas al corpus ~0.45+. Ajustable desde la interfaz.

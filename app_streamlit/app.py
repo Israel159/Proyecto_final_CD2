@@ -83,14 +83,18 @@ with tab_rag:
             with st.spinner("Recuperando fragmentos y generando respuesta…"):
                 salida = rc.consultar_reglamento(pregunta, k=k, api_key=api_key,
                                                  umbral=umbral)
-            if salida.get("aviso") and not salida.get("respuesta"):
-                st.warning(salida["aviso"])
             if salida.get("respuesta"):
-                st.markdown("### Respuesta")
-                st.markdown(salida["respuesta"])
-                st.caption(f"Tiempo de generación: {salida['tiempo']} s")
-            else:
-                st.info(rc.MSG_SIN_EVIDENCIA)
+                # Incluye tanto la respuesta generada como el caso "sin evidencia",
+                # donde consultar_reglamento devuelve MSG_SIN_EVIDENCIA como respuesta
+                if salida["respuesta"] == rc.MSG_SIN_EVIDENCIA:
+                    st.info(salida["respuesta"])
+                else:
+                    st.markdown("### Respuesta")
+                    st.markdown(salida["respuesta"])
+                    st.caption(f"Tiempo de generación: {salida['tiempo']} s")
+            elif salida.get("aviso"):
+                # Hubo evidencia pero falló el LLM: modo degradado con fragmentos
+                st.warning(salida["aviso"])
             mostrar_fragmentos(salida["fragmentos"])
 
 # ...........................................................................

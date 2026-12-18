@@ -34,7 +34,7 @@ Solicitud → Agente → selección de herramienta → ejecución → resultado 
 
 | Componente | Implementación |
 |---|---|
-| LLM 1 | Gemini 2.5 Flash (API de Google AI Studio) |
+| LLM 1 | Gemini (evaluación: `gemini-2.5-flash`; app desplegada: `gemini-3.5-flash-lite`, configurable con la variable `GEMINI_MODEL`) |
 | LLM 2 | Llama 3.2 1B Instruct (local, llama.cpp, GGUF Q4_K_M) |
 | Embeddings | `all-MiniLM-L6-v2` (384 dims) vs `multilingual-e5-base` (768 dims, prefijos `query:`/`passage:`) |
 | Base vectorial | ChromaDB persistente, 425 fragmentos, distancia coseno |
