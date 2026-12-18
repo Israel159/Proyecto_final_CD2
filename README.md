@@ -3,6 +3,14 @@
 Proyecto Final — Ciencia de Datos II
 Universidad Nacional Agraria La Molina (UNALM)
 
+**Integrantes:**
+
+- Mayra Medina — Datos, ingestión, embeddings y base vectorial (notebooks 01–03)
+- Alonso Untiveros — Pipeline RAG, comparación de LLMs y evaluación (notebook 04)
+- Renzo Tovar — Agente inteligente, aplicación Streamlit y despliegue (notebook 05, `app_streamlit/`)
+
+**Aplicación desplegada:** https://proyectofinalcd2-ky8y8mtbeovnuz7mlmrb3p.streamlit.app/
+
 ## 1. Caso de aplicación
 
 Asistente virtual educativo que responde preguntas de estudiantes sobre los
